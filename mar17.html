@@ -1,0 +1,957 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Марина Чатаджян | Дизайн интерьера</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #f9f7f4;
+            --text-color: #2c2416;
+            --card-bg: white;
+            --header-bg: rgba(249,247,244,0.85);
+            --footer-bg: #2c2416;
+            --footer-text: #e5d9c5;
+            --border-color: #e0d7cc;
+            --service-border: #8b5a2b;
+            --heading-color: #5c3a21;
+            --accent-color: #c9a96e;
+            --btn-bg: #c9a96e;
+            --btn-text: white;
+            --nav-link: #5c3a21;
+            --nav-active: #3b1f0b;
+            --filter-btn-border: #d4c5a9;
+            --filter-btn-text: #5c4f3c;
+            --input-border: #8b5a2b;
+            --input-focus-border: #3b1f0b;
+            --social-bg: #f0ebe0;
+            --about-fact-bg: #f0ebe0;
+            --modal-border: #8b5a2b;
+            --cursor-color: #5c3a21;
+            --shadow-light: rgba(0,0,0,0.05);
+            --shadow-medium: rgba(0,0,0,0.1);
+            --particle-color: #c9a96e;
+            --particle-brightness: 0.7;
+        }
+        body.dark-mode {
+            --bg-color: #1a1a1a;
+            --text-color: #f0ebe0;
+            --card-bg: #2c2c2c;
+            --header-bg: rgba(26,26,26,0.9);
+            --footer-bg: #111;
+            --footer-text: #ccc;
+            --border-color: #444;
+            --service-border: #8b5a2b;
+            --heading-color: #c9a96e;
+            --accent-color: #c9a96e;
+            --btn-bg: #c9a96e;
+            --btn-text: #1a1a1a;
+            --nav-link: #c9a96e;
+            --nav-active: #e0b880;
+            --filter-btn-border: #5c4f3c;
+            --filter-btn-text: #ccc;
+            --input-border: #8b5a2b;
+            --input-focus-border: #c9a96e;
+            --social-bg: #333;
+            --about-fact-bg: #2c2c2c;
+            --modal-border: #c9a96e;
+            --cursor-color: #c9a96e;
+            --shadow-light: rgba(255,255,255,0.05);
+            --shadow-medium: rgba(255,255,255,0.1);
+            --particle-color: #e0b880;
+            --particle-brightness: 0.85;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            cursor: none;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        .cursor {
+            width: 18px; height: 18px;
+            background: var(--cursor-color);
+            border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9999;
+            transition: transform 0.1s, width 0.2s, height 0.2s, background 0.5s;
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.7);
+        }
+        .cursor.hover {
+            width: 36px; height: 36px;
+            background: rgba(92,58,33,0.4);
+            border: 2px solid var(--cursor-color);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.9);
+        }
+
+        #bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; color: var(--heading-color); }
+        h1 { font-size: clamp(3.5rem, 8vw, 6rem); }
+        h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+
+        .btn {
+            display: inline-block; padding: 1rem 2.5rem;
+            background: var(--btn-bg); color: var(--btn-text);
+            text-decoration: none; border: none; border-radius: 2rem;
+            font-weight: 500; font-size: 1rem; letter-spacing: 0.5px;
+            cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(201,169,110,0.3);
+        }
+        .btn:hover { background: #b8860b; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,169,110,0.5); }
+        .btn-outline { background: transparent; border: 2px solid var(--accent-color); color: var(--accent-color); box-shadow: none; }
+        .btn-outline:hover { background: var(--accent-color); color: white; }
+
+        .card {
+            background: var(--card-bg); border-radius: 1rem; overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border-color);
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px var(--shadow-medium); }
+
+        .filter-btn {
+            background: transparent; border: 1px solid var(--filter-btn-border);
+            color: var(--filter-btn-text);
+            padding: 0.5rem 1.5rem; margin: 0 0.3rem; border-radius: 2rem;
+            cursor: pointer; font-size: 0.9rem; transition: all 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--accent-color); border-color: var(--accent-color); color: white; }
+
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: var(--card-bg); max-width: 600px; width: 90%; border-radius: 1rem;
+            overflow: hidden; position: relative; animation: fadeIn 0.3s;
+            border: 2px solid var(--modal-border);
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-close {
+            position: absolute; top: 1rem; right: 1rem; background: none; border: none;
+            font-size: 2rem; cursor: pointer; color: var(--text-color); z-index: 1;
+        }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .service-card {
+            background: var(--card-bg); border-radius: 1.5rem; padding: 2.5rem 2rem; text-align: center;
+            box-shadow: 0 15px 35px var(--shadow-light); transition: all 0.4s cubic-bezier(0.25,0.8,0.25,1.2);
+            border: 2px solid var(--service-border);
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 25px 45px var(--shadow-medium); border-color: var(--nav-active); }
+        .service-icon { font-size: 2.8rem; margin-bottom: 1.2rem; color: var(--accent-color); transition: transform 0.3s; }
+        .service-card:hover .service-icon { transform: scale(1.1); }
+        .service-card h3 { font-size: 1.6rem; margin-bottom: 0.8rem; color: var(--text-color); }
+        .service-card .price { font-size: 1.8rem; font-weight: 700; color: var(--accent-color); margin: 1rem 0; }
+        .service-card .desc { color: var(--text-color); opacity: 0.8; line-height: 1.6; margin-bottom: 1.5rem; flex: 1; }
+        .service-card .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+        .service-card .btn-service {
+            background: transparent; border: 2px solid var(--accent-color); color: var(--accent-color);
+            padding: 0.7rem 1.8rem; border-radius: 2rem; font-weight: 500; cursor: pointer;
+            transition: all 0.3s; font-size: 0.95rem; display: inline-block;
+        }
+        .service-card .btn-service:hover { background: var(--accent-color); color: white; }
+
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+        .contact-info { display: flex; flex-direction: column; gap: 1.8rem; }
+        .contact-info-item { display: flex; align-items: flex-start; gap: 1rem; }
+        .contact-info-icon { font-size: 1.5rem; color: var(--accent-color); width: 2rem; text-align: center; }
+        .contact-info-text { color: var(--text-color); opacity: 0.9; line-height: 1.6; }
+        .contact-info-text strong { color: var(--text-color); font-weight: 600; display: block; margin-bottom: 0.2rem; }
+        .social-links { display: flex; gap: 1.2rem; margin-top: 0.5rem; }
+        .social-links a {
+            display: flex; align-items: center; justify-content: center;
+            width: 44px; height: 44px; border-radius: 50%; background: var(--social-bg);
+            color: var(--nav-active); text-decoration: none; font-size: 1.2rem; transition: all 0.3s;
+        }
+        .social-links a:hover { background: var(--accent-color); color: white; }
+
+        .case-card {
+            background: var(--card-bg); border-radius: 1.2rem; overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transition: all 0.3s; border: 1px solid var(--service-border);
+        }
+        .case-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px var(--shadow-medium); }
+        .case-card .case-content { padding: 2rem; }
+        .case-card .case-date { color: var(--accent-color); font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .case-card h3 { margin-bottom: 0.8rem; color: var(--text-color); }
+        .case-card .case-excerpt { color: var(--text-color); opacity: 0.8; line-height: 1.7; margin-bottom: 1.2rem; }
+        .case-card .btn-read {
+            background: none; border: none; color: var(--accent-color); font-weight: 600;
+            cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 0.3rem;
+            transition: gap 0.3s;
+        }
+        .case-card .btn-read:hover { gap: 0.7rem; }
+
+        input, textarea, select {
+            padding: 1rem; border: 2px solid var(--input-border); border-radius: 0.5rem;
+            font-size: 1rem; outline: none; transition: border-color 0.3s;
+            background: var(--card-bg); color: var(--text-color);
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--input-focus-border);
+            box-shadow: 0 0 0 2px rgba(139,90,43,0.2);
+        }
+
+        .page { display: none; min-height: 100vh; }
+        .page.active { display: block; }
+
+        nav a {
+            color: var(--nav-link); text-decoration: none; font-weight: 500; transition: color 0.2s;
+        }
+        nav a:hover { color: var(--nav-active); }
+        nav a.active-link {
+            color: var(--nav-active); font-weight: 600;
+            border-bottom: 2px solid var(--nav-active); padding-bottom: 2px;
+        }
+
+        #scroll-to-top {
+            position: fixed; bottom: 30px; right: 30px; z-index: 999;
+            width: 50px; height: 50px; border-radius: 50%; background: var(--accent-color);
+            color: white; border: none; font-size: 1.5rem; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            opacity: 0; transform: translateY(20px); transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+        }
+        #scroll-to-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+        .counter-section {
+            padding: 4rem 2rem; text-align: center;
+            background: var(--card-bg); border-radius: 2rem; margin: 3rem auto; max-width: 900px;
+        }
+        .counter-grid {
+            display: flex; justify-content: space-around; gap: 2rem; flex-wrap: wrap;
+        }
+        .counter-item .counter-number {
+            font-size: 3rem; font-weight: 700; color: var(--accent-color);
+        }
+        .counter-item .counter-label { color: var(--text-color); opacity: 0.7; margin-top: 0.5rem; }
+
+        .calculator-section {
+            max-width: 600px; margin: 4rem auto; padding: 2rem;
+            background: var(--card-bg); border-radius: 2rem;
+            box-shadow: 0 10px 30px var(--shadow-light);
+        }
+        .calc-row { margin-bottom: 1.5rem; }
+        .calc-row label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .radio-group { display: flex; gap: 1.5rem; }
+        .result-box {
+            margin-top: 2rem; padding: 1.5rem; background: var(--about-fact-bg);
+            border-radius: 1rem; text-align: center; font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <div class="cursor" id="cursor"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <header style="position: fixed; top: 0; width: 100%; padding: 1.5rem 5%; z-index: 100; background: var(--header-bg); backdrop-filter: blur(10px);">
+        <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+            <a href="#" onclick="showPage('home')" style="font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--text-color); text-decoration: none;">Марина Чатаджян</a>
+            <div style="display: flex; align-items: center; gap: 2rem;">
+                <nav style="display: flex; gap: 2rem; flex-wrap: wrap;" id="main-nav">
+                    <a href="#" onclick="showPage('home')" class="active-link">Главная</a>
+                    <a href="#" onclick="showPage('about')">О себе</a>
+                    <a href="#" onclick="showPage('portfolio')">Портфолио</a>
+                    <a href="#" onclick="showPage('services')">Услуги</a>
+                    <a href="#" onclick="showPage('blog')">Блог</a>
+                    <a href="#" onclick="showPage('contact')">Контакты</a>
+                </nav>
+                <button id="theme-toggle" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--nav-link);">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главная -->
+    <div id="page-home" class="page active">
+        <section style="min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; position: relative;">
+            <div class="parallax-section" data-speed="0.3" style="position: relative; z-index: 1;">
+                <p style="letter-spacing: 3px; text-transform: uppercase; color: var(--accent-color); margin-bottom: 1rem;">Дизайн интерьера премиум-класса</p>
+                <h1>Создаю пространства с характером</h1>
+                <p style="font-size: 1.2rem; color: var(--text-color); max-width: 500px; margin: 0 auto 2rem;">
+                    Интерьеры, которые рассказывают вашу историю — от классики до мягкого минимализма.
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn" onclick="showPage('portfolio')">Смотреть проекты</button>
+                    <button class="btn btn-outline" onclick="showPage('contact')">Обсудить проект</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="counter-section" data-aos="fade-up">
+            <div class="counter-grid">
+                <div class="counter-item"><div class="counter-number" data-target="10">0+</div><div class="counter-label">лет опыта</div></div>
+                <div class="counter-item"><div class="counter-number" data-target="80">0+</div><div class="counter-label">завершённых проектов</div></div>
+                <div class="counter-item"><div class="counter-number" data-target="4">0</div><div class="counter-label">международные выставки ежегодно</div></div>
+            </div>
+        </div>
+
+        <div style="max-width: 1000px; margin: 4rem auto; padding: 0 2rem;" data-aos="fade-up">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Основные направления</h2>
+            <div class="services-grid">
+                <div class="card" style="padding: 2rem; text-align: center;"><i class="fa-solid fa-paint-brush" style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem;"></i><h3>Дизайн-проект</h3><p style="color: var(--text-color); opacity: 0.8;">Полный комплект чертежей и 3D-визуализация</p></div>
+                <div class="card" style="padding: 2rem; text-align: center;"><i class="fa-solid fa-couch" style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem;"></i><h3>Комплектация</h3><p style="color: var(--text-color); opacity: 0.8;">Подбор мебели и материалов под ключ</p></div>
+                <div class="card" style="padding: 2rem; text-align: center;"><i class="fa-solid fa-hard-hat" style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem;"></i><h3>Авторский надзор</h3><p style="color: var(--text-color); opacity: 0.8;">Контроль ремонта и соблюдения проекта</p></div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;"><button class="btn btn-outline" onclick="showPage('services')">Все услуги и цены</button></div>
+        </div>
+
+        <!-- Калькулятор стоимости -->
+        <div class="calculator-section" data-aos="fade-up">
+            <h2 style="text-align: center; margin-bottom: 1.5rem;">Рассчитайте примерную стоимость</h2>
+            <div class="calc-row">
+                <label for="calc-type">Тип помещения</label>
+                <select id="calc-type">
+                    <option value="flat">Квартира / студия</option>
+                    <option value="house">Дом / коттедж</option>
+                    <option value="office">Офис / коммерческое</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="calc-area">Площадь, м²</label>
+                <input type="number" id="calc-area" min="10" max="1000" value="60" step="1">
+            </div>
+            <div class="calc-row">
+                <label for="calc-style">Стиль интерьера</label>
+                <select id="calc-style">
+                    <option value="classic">Классика</option>
+                    <option value="minimalism">Минимализм</option>
+                    <option value="loft">Лофт</option>
+                    <option value="scandinavian">Скандинавский</option>
+                    <option value="modern">Современный</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label>Тариф</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="calc-tariff" value="economy" checked> Эконом</label>
+                    <label><input type="radio" name="calc-tariff" value="standard"> Стандарт</label>
+                    <label><input type="radio" name="calc-tariff" value="premium"> Премиум</label>
+                </div>
+            </div>
+            <button class="btn" onclick="calculatePrice()">Рассчитать</button>
+            <div class="result-box" id="calc-result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- О себе -->
+    <div id="page-about" class="page">
+        <section style="padding: 6rem 2rem; max-width: 1100px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 4rem;" class="grid-2">
+                <div class="parallax-section" data-speed="0.2"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Марина Чатаджян" style="width: 100%; border-radius: 1rem; box-shadow: 20px 20px 0 #e5d9c5;"></div>
+                <div class="parallax-section" data-speed="0.4" data-aos="fade-left">
+                    <p style="color: var(--accent-color); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem;">О себе</p>
+                    <h2>Меня зовут Марина</h2>
+                    <p style="color: var(--text-color); opacity: 0.9; line-height: 1.8; margin-bottom: 1.5rem;">Я не просто оформляю помещения — я создаю сценарии жизни.</p>
+                    <div style="border-left: 4px solid var(--accent-color); padding-left: 2rem; font-style: italic; color: var(--text-color); opacity: 0.8; font-size: 1.2rem; margin-bottom: 2rem;">«Хороший интерьер не кричит о себе, он тихо заботится о вас каждый день»</div>
+                    <button class="btn btn-outline" onclick="showPage('contact')">Написать мне</button>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;" class="grid-2">
+                <div>
+                    <h3 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--heading-color);">Мой путь</h3>
+                    <p style="color: var(--text-color); opacity: 0.9; line-height: 1.8; margin-bottom: 1.5rem;">Начала с архитектурного факультета МАРХИ, затем стажировка в бюро «Интерьер-Проект». В 2015 году открыла собственную студию.</p>
+                    <h3 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--heading-color);">Образование и награды</h3>
+                    <ul style="color: var(--text-color); opacity: 0.9; line-height: 2; list-style: none; padding: 0;">
+                        <li>✔ МАРХИ (Москва), специальность «Архитектор»</li>
+                        <li>✔ Школа дизайна «Детали», курс «Интерьерный текстиль»</li>
+                        <li>✔ Лауреат премии «Золотой циркуль» 2024</li>
+                        <li>✔ Член Союза дизайнеров России</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="about-fact" style="background: var(--about-fact-bg); border-radius: 1rem; padding: 2rem; text-align: center; margin-bottom: 2rem;"><strong style="font-size: 2rem; color: var(--accent-color); display: block;">10+</strong> лет опыта</div>
+                    <div class="about-fact" style="background: var(--about-fact-bg); border-radius: 1rem; padding: 2rem; text-align: center; margin-bottom: 2rem;"><strong style="font-size: 2rem; color: var(--accent-color); display: block;">80+</strong> завершённых проектов</div>
+                    <div class="about-fact" style="background: var(--about-fact-bg); border-radius: 1rem; padding: 2rem; text-align: center;"><strong style="font-size: 2rem; color: var(--accent-color); display: block;">4</strong> международные выставки ежегодно</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Портфолио -->
+    <div id="page-portfolio" class="page">
+        <section style="padding: 6rem 2rem; background: var(--card-bg); max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; margin-bottom: 1rem;" data-aos="fade-down">Избранные проекты</h2>
+            <p style="text-align: center; color: var(--text-color); opacity: 0.7; margin-bottom: 2rem;">Фильтруйте по типу помещения и стилю</p>
+            <div style="text-align: center; margin-bottom: 1.5rem;" id="filter-buttons-type" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="living">Гостиные</button>
+                <button class="filter-btn" data-filter="bedroom">Спальни</button>
+                <button class="filter-btn" data-filter="office">Офисы</button>
+                <button class="filter-btn" data-filter="kitchen">Кухни</button>
+                <button class="filter-btn" data-filter="bathroom">Ванные</button>
+            </div>
+            <div style="text-align: center; margin-bottom: 3rem;" id="filter-buttons-style" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">Все стили</button>
+                <button class="filter-btn" data-filter="classic">Классика</button>
+                <button class="filter-btn" data-filter="minimalism">Минимализм</button>
+                <button class="filter-btn" data-filter="loft">Лофт</button>
+                <button class="filter-btn" data-filter="scandinavian">Скандинавский</button>
+                <button class="filter-btn" data-filter="modern">Современный</button>
+            </div>
+            <div id="projects-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;"></div>
+        </section>
+    </div>
+
+    <!-- Услуги -->
+    <div id="page-services" class="page">
+        <section style="padding: 6rem 2rem; max-width: 1300px; margin: 0 auto;">
+            <h2 style="text-align: center; margin-bottom: 1rem;" data-aos="fade-down">Что я предлагаю</h2>
+            <p style="text-align: center; color: var(--text-color); opacity: 0.8; max-width: 600px; margin: 0 auto 3rem;" data-aos="fade-up">Полный цикл создания интерьера — от идеи до финальной реализации.</p>
+            <div class="services-grid" id="services-grid"></div>
+        </section>
+    </div>
+
+    <!-- Блог -->
+    <div id="page-blog" class="page">
+        <section style="padding: 6rem 2rem; background: var(--card-bg); max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; margin-bottom: 1rem;" data-aos="fade-down">Истории проектов</h2>
+            <p style="text-align: center; color: var(--text-color); opacity: 0.8; max-width: 600px; margin: 0 auto 3rem;" data-aos="fade-up">За каждым интерьером стоит уникальная задача.</p>
+            <div class="grid-3" id="blog-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;"></div>
+        </section>
+    </div>
+
+    <!-- Контакты -->
+    <div id="page-contact" class="page">
+        <section style="padding: 6rem 2rem; max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; margin-bottom: 3rem;" data-aos="fade-down">Давайте обсудим ваш проект</h2>
+            <div class="contact-grid">
+                <div class="card" style="padding: 3rem; border-color: var(--service-border);" data-aos="fade-right">
+                    <form id="contact-form" style="display: flex; flex-direction: column; gap: 1.5rem;" enctype="multipart/form-data">
+                        <input type="text" placeholder="Ваше имя" id="name">
+                        <input type="email" placeholder="Email" id="email">
+                        <textarea rows="5" placeholder="Опишите задачу или пожелания" id="message"></textarea>
+                        <div>
+                            <label for="file-upload" style="display: block; margin-bottom: 0.5rem; color: var(--text-color); font-weight: 500;">Прикрепить файл (план, фото, до 5 МБ)</label>
+                            <input type="file" id="file-upload" name="attachment" accept=".jpg,.jpeg,.png,.pdf,.dwg,.dxf" style="padding: 0.7rem; border: 2px dashed var(--input-border); border-radius: 0.5rem; width: 100%; background: transparent;">
+                            <small id="file-name" style="color: var(--accent-color); display: block; margin-top: 0.3rem;"></small>
+                        </div>
+                        <button type="submit" class="btn">Отправить</button>
+                    </form>
+                </div>
+                <div class="contact-info" data-aos="fade-left">
+                    <div class="contact-info-item"><i class="fa-solid fa-location-dot contact-info-icon"></i><div class="contact-info-text"><strong>Адрес студии</strong>г. Москва, Бережковская наб., 12<br>БЦ «Атлант», офис 405</div></div>
+                    <div class="contact-info-item"><i class="fa-solid fa-phone contact-info-icon"></i><div class="contact-info-text"><strong>Телефон</strong><a href="tel:+79161234567" style="color:var(--text-color); text-decoration:none;">+7 (916) 123-45-67</a></div></div>
+                    <div class="contact-info-item"><i class="fa-solid fa-envelope contact-info-icon"></i><div class="contact-info-text"><strong>Email</strong><a href="mailto:marina@chatadzhyan.ru" style="color:var(--text-color); text-decoration:none;">marina@chatadzhyan.ru</a></div></div>
+                    <div class="contact-info-item"><i class="fa-regular fa-clock contact-info-icon"></i><div class="contact-info-text"><strong>Режим работы</strong>Пн–Пт: 10:00 – 19:00<br>Сб: по записи, Вс: выходной</div></div>
+                    <div>
+                        <p style="color:var(--text-color); font-weight:600; margin-bottom:0.8rem;">Социальные сети</p>
+                        <div class="social-links">
+                            <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" title="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                            <a href="#" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                            <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="project-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <img id="modal-img" src="" alt="Проект" style="width:100%; max-height:500px; object-fit:cover;">
+            <div style="padding:2rem;"><h3 id="modal-title" style="margin-bottom:0.5rem;"></h3><p id="modal-desc" style="color:var(--text-color); opacity:0.9; line-height:1.6;"></p></div>
+        </div>
+    </div>
+
+    <div class="modal" id="service-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="service-modal-close">&times;</button>
+            <div style="padding:2.5rem;">
+                <h3 id="service-modal-title" style="margin-bottom:1rem;"></h3>
+                <p id="service-modal-desc" style="color:var(--text-color); opacity:0.9; line-height:1.8; margin-bottom:1.5rem;"></p>
+                <p id="service-modal-price" style="font-size:1.5rem; font-weight:700; color:var(--accent-color); margin-bottom:2rem;"></p>
+                <button class="btn" id="service-modal-order">Заказать эту услугу</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="blog-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="blog-modal-close">&times;</button>
+            <div style="padding:2.5rem;">
+                <p id="blog-modal-date" style="color:var(--accent-color); margin-bottom:0.5rem;"></p>
+                <h3 id="blog-modal-title" style="margin-bottom:1rem;"></h3>
+                <div id="blog-modal-text" style="color:var(--text-color); opacity:0.9; line-height:1.8;"></div>
+            </div>
+        </div>
+    </div>
+
+    <button id="scroll-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <footer style="background:var(--footer-bg); color:var(--footer-text); padding:2rem 5%; text-align:center; margin-top:4rem;">
+        <p>© 2026 Марина Чатаджян. Все права защищены.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // 3D фон
+        const canvas = document.getElementById('bg-canvas');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 8;
+
+        function createParticleTexture() {
+            const c = document.createElement('canvas');
+            c.width = 32; c.height = 32;
+            const ctx = c.getContext('2d');
+            ctx.beginPath();
+            ctx.arc(16, 16, 14, 0, Math.PI * 2);
+            const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 14);
+            gradient.addColorStop(0, 'rgba(255,255,255,1)');
+            gradient.addColorStop(0.5, 'rgba(255,255,200,0.9)');
+            gradient.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            return new THREE.CanvasTexture(c);
+        }
+
+        const particleTexture = createParticleTexture();
+        const particlesGeometry = new THREE.BufferGeometry();
+        const count = 2000;
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+        const colorWarm1 = new THREE.Color('#c9a96e');
+        const colorWarm2 = new THREE.Color('#b8860b');
+        const colorWarm3 = new THREE.Color('#e5c687');
+
+        for (let i = 0; i < count; i++) {
+            const theta = 2 * Math.PI * i / (count / 4);
+            const phi = Math.acos(1 - 2 * (i + 0.5) / count);
+            const radius = 4 + Math.sin(i * 0.01) * 2;
+            positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+            positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * 0.6;
+            positions[i * 3 + 2] = radius * Math.cos(phi);
+            const mixColor = colorWarm1.clone().lerp(colorWarm2, Math.random());
+            const finalColor = mixColor.lerp(colorWarm3, Math.random() * 0.5);
+            colors[i * 3] = finalColor.r;
+            colors[i * 3 + 1] = finalColor.g;
+            colors[i * 3 + 2] = finalColor.b;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.08,
+            map: particleTexture,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.7,
+        });
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+
+        const mouse = { x: 0, y: 0 };
+        document.addEventListener('mousemove', (event) => {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            particles.rotation.y += 0.0002;
+            particles.rotation.x += 0.0001;
+            particles.rotation.y += mouse.x * 0.0005;
+            particles.rotation.x += mouse.y * 0.0003;
+            particlesMaterial.size = 0.08 + Math.sin(Date.now() * 0.001) * 0.02;
+            renderer.render(scene, camera);
+        }
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+        });
+
+        function updateParticleColors() {
+            const rootStyle = getComputedStyle(document.body);
+            const particleColor = rootStyle.getPropertyValue('--particle-color').trim();
+            const brightness = parseFloat(rootStyle.getPropertyValue('--particle-brightness'));
+            const newColor = new THREE.Color(particleColor);
+            const colorArr = particlesGeometry.attributes.color.array;
+            for (let i = 0; i < count; i++) {
+                const mix = newColor.clone().lerp(new THREE.Color('#ffffff'), Math.random() * 0.3);
+                colorArr[i * 3] = mix.r;
+                colorArr[i * 3 + 1] = mix.g;
+                colorArr[i * 3 + 2] = mix.b;
+            }
+            particlesGeometry.attributes.color.needsUpdate = true;
+            particlesMaterial.opacity = brightness;
+        }
+
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'class') {
+                    updateParticleColors();
+                }
+            });
+        });
+        observer.observe(document.body, { attributes: true });
+        updateParticleColors();
+
+        // Курсор
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+        document.querySelectorAll('a, button, .card, .filter-btn, .btn-service, .btn-read, .case-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Параллакс
+        const parallaxEls = document.querySelectorAll('.parallax-section');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            parallaxEls.forEach(el => {
+                const speed = parseFloat(el.getAttribute('data-speed')) || 0.3;
+                const rect = el.getBoundingClientRect();
+                const center = rect.top + rect.height/2;
+                const offset = (center - window.innerHeight/2) * speed * 0.2;
+                el.style.transform = `translateY(${offset}px)`;
+            });
+        });
+
+        // Навигация
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                document.querySelectorAll('#main-nav a').forEach(link => link.classList.remove('active-link'));
+                const activeLink = document.querySelector(`#main-nav a[href="#"][onclick="showPage('${pageId}')"]`);
+                if (activeLink) activeLink.classList.add('active-link');
+            }
+        }
+
+        function goToContact(service) {
+            showPage('contact');
+            const msg = document.getElementById('message');
+            if (msg) { msg.value = `Здравствуйте, интересует услуга: ${service}. `; msg.focus(); }
+        }
+
+        // Портфолио с доп. стилями
+        const projects = [
+            { title: 'Гостиная в ЖК «Аврора»', category: 'living', style: 'classic', img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', desc: 'Светлая гостиная с акцентной стеной из натурального шпона.' },
+            { title: 'Спальня в стиле неоклассика', category: 'bedroom', style: 'classic', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', desc: 'Уютная спальня с мягким изголовьем.' },
+            { title: 'Офис IT-компании', category: 'office', style: 'modern', img: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', desc: 'Открытое пространство с зонами для работы и отдыха.' },
+            { title: 'Гостиная с камином', category: 'living', style: 'loft', img: 'https://images.unsplash.com/photo-1600585153490-76fb20a32601?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', desc: 'Центральное место — биокамин в обрамлении керамогранита.' },
+            { title: 'Спальня в эко-стиле', category: 'bedroom', style: 'scandinavian', img: 'https://images.unsplash.com/photo-1600566753086-00f18f6b0056?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', desc: 'Натуральное дерево, лён, живые растения.' },
+            { title: 'Кабинет руководителя', category: 'office', style: 'classic', img: 'https://images.unsplash.com/photo-1600585152915-d208bec867a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', desc: 'Премиальный кабинет с мебелью из массива ореха.' },
+            { title: 'Кухня в стиле прованс', category: 'kitchen', style: 'classic', img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', desc: 'Уютная кухня с фартуком из плитки ручной работы.' },
+            { title: 'Минималистичная кухня', category: 'kitchen', style: 'minimalism', img: 'https://images.unsplash.com/photo-1556909172-54557c7e4fb7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', desc: 'Скрытые фасады, каменная столешница.' },
+            { title: 'Ванная с панорамным окном', category: 'bathroom', style: 'modern', img: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', desc: 'Просторная ванная с отдельностоящей купелью.' },
+            { title: 'Детская для двоих', category: 'bedroom', style: 'modern', img: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', desc: 'Яркое пространство с двухъярусной кроватью.' }
+        ];
+        const grid = document.getElementById('projects-grid');
+        const filterBtnsType = document.getElementById('filter-buttons-type');
+        const filterBtnsStyle = document.getElementById('filter-buttons-style');
+        const modal = document.getElementById('project-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalClose = document.getElementById('modal-close');
+
+        let activeType = 'all';
+        let activeStyle = 'all';
+
+        function renderProjects() {
+            grid.innerHTML = '';
+            projects.forEach((proj, idx) => {
+                if (activeType !== 'all' && proj.category !== activeType) return;
+                if (activeStyle !== 'all' && proj.style !== activeStyle) return;
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.cursor = 'pointer';
+                card.setAttribute('data-aos', 'fade-up');
+                card.setAttribute('data-aos-delay', (idx % 3) * 100);
+                card.innerHTML = `<img src="${proj.img}" alt="${proj.title}" style="width:100%; height:280px; object-fit:cover;"><div style="padding:1.5rem;"><h3 style="margin-bottom:0.25rem;">${proj.title}</h3><p style="color:var(--accent-color); font-size:0.9rem;">${proj.category==='living'?'Гостиная':proj.category==='bedroom'?'Спальня':proj.category==='office'?'Офис':proj.category==='kitchen'?'Кухня':'Ванная'}</p></div>`;
+                card.addEventListener('click', () => {
+                    modalImg.src = proj.img; modalImg.style.display = 'block';
+                    modalTitle.textContent = proj.title; modalDesc.textContent = proj.desc;
+                    modal.classList.add('active');
+                });
+                grid.appendChild(card);
+            });
+            AOS.refresh();
+        }
+
+        filterBtnsType.addEventListener('click', e => {
+            if (e.target.classList.contains('filter-btn')) {
+                filterBtnsType.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                activeType = e.target.dataset.filter;
+                renderProjects();
+            }
+        });
+        filterBtnsStyle.addEventListener('click', e => {
+            if (e.target.classList.contains('filter-btn')) {
+                filterBtnsStyle.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                activeStyle = e.target.dataset.filter;
+                renderProjects();
+            }
+        });
+        renderProjects();
+        modalClose.addEventListener('click', () => modal.classList.remove('active'));
+        modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); });
+
+        // Услуги
+        const servicesData = [
+            { icon: 'fa-solid fa-comments', title: 'Консультация', price: 'от 150 $', shortDesc: 'Разбор вашего объекта, рекомендации по стилю и планировке.', fullDesc: 'Выезд на объект или онлайн‑встреча. Анализ помещения, обсуждение пожеланий, подбор стилевого направления. Вы получите устные рекомендации, мудборд и список первоочередных шагов. Длительность: 1–1,5 часа.' },
+            { icon: 'fa-solid fa-ruler-combined', title: 'Планировочное решение', price: 'от 400 $', shortDesc: 'Детальный план с расстановкой мебели и оборудования.', fullDesc: 'Разработка 2–3 вариантов планировки с учётом эргономики и норм. План демонтажа/монтажа перегородок, схема расстановки мебели и сантехники. Итоговый чертёж в PDF и DWG.' },
+            { icon: 'fa-solid fa-paint-brush', title: 'Дизайн-проект', price: 'от 1 800 $', shortDesc: 'Полный комплект чертежей, 3D-визуализация, ведомость материалов.', fullDesc: 'Всё для реализации интерьера под ключ: обмерный план, план полов и потолков, схема освещения, розеток, сантехники. Фотореалистичные 3D-рендеры всех помещений. Спецификация отделочных материалов и мебели.' },
+            { icon: 'fa-solid fa-couch', title: 'Комплектация', price: 'от 15% от бюджета', shortDesc: 'Подбор мебели, света, текстиля и декора под ключ.', fullDesc: 'Поиск и подбор позиций по спецификации. Заказ образцов, сравнение цен, оптимизация бюджета. Вы получаете готовые ссылки на товары, счета и график поставок.' },
+            { icon: 'fa-solid fa-hard-hat', title: 'Авторский надзор', price: 'от 900 $ / мес.', shortDesc: 'Выезды на объект, контроль строителей, корректировка проекта.', fullDesc: 'Регулярные визиты на объект (2–4 раза в месяц), проверка соответствия работ чертежам. Фотоотчёт после каждого визита. Корректировка проекта при необходимости.' },
+            { icon: 'fa-solid fa-vr-cardboard', title: '3D-тур / VR', price: 'от 600 $', shortDesc: 'Виртуальная прогулка по будущему интерьеру.', fullDesc: 'Создание интерактивного 3D-тура на основе дизайн-проекта. Вы сможете «ходить» по комнатам с телефона или компьютера, а с VR-очками — полностью погрузиться в будущий интерьер.' },
+            { icon: 'fa-solid fa-palette', title: 'Колористическое решение', price: 'от 250 $', shortDesc: 'Подбор цветовой палитры для всего помещения.', fullDesc: 'Профессиональный подбор цветов стен, потолков, текстиля и акцентов на основе ваших предпочтений и освещения. Вы получите карту цветов с кодами RAL/NCS.' },
+            { icon: 'fa-solid fa-lightbulb', title: 'Проект освещения', price: 'от 350 $', shortDesc: 'Сценарии освещения, подбор светильников.', fullDesc: 'Разработка схемы освещения: общий, акцентный, декоративный свет. Расчёт яркости, подбор моделей светильников под стиль интерьера.' },
+            { icon: 'fa-solid fa-file-invoice', title: 'Смета и бюджетный контроль', price: 'от 300 $', shortDesc: 'Финансовое планирование и контроль затрат.', fullDesc: 'Составление подробной сметы на основе дизайн-проекта. Отслеживание расходов, сравнение предложений подрядчиков. Помощь в избежании перерасхода.' },
+            { icon: 'fa-solid fa-building-shield', title: 'Согласование перепланировки', price: 'от 700 $', shortDesc: 'Юридическое сопровождение изменений в квартире.', fullDesc: 'Подготовка документации для БТИ и жилищной инспекции. Согласование перепланировки «под ключ» без вашего участия.' },
+            { icon: 'fa-solid fa-feather', title: 'Декорирование', price: 'от 200 $', shortDesc: 'Текстиль, аксессуары, искусство, финальный уют.', fullDesc: 'Подбор штор, подушек, ковров, картин, ваз и других элементов декора. Расстановка акцентов для завершённого образа интерьера.' },
+            { icon: 'fa-solid fa-microchip', title: 'Умный дом', price: 'от 1 200 $', shortDesc: 'Интеграция технологий: свет, климат, безопасность.', fullDesc: 'Проектирование системы умного дома: управление светом, шторами, климатом, аудио/видео, безопасностью. Подбор оборудования и программирование сценариев.' }
+        ];
+        const servicesGrid = document.getElementById('services-grid');
+        const serviceModal = document.getElementById('service-modal');
+        const serviceModalTitle = document.getElementById('service-modal-title');
+        const serviceModalDesc = document.getElementById('service-modal-desc');
+        const serviceModalPrice = document.getElementById('service-modal-price');
+        const serviceModalOrder = document.getElementById('service-modal-order');
+        const serviceModalClose = document.getElementById('service-modal-close');
+
+        servicesData.forEach((service, idx) => {
+            const card = document.createElement('div');
+            card.className = 'service-card';
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', idx * 50);
+            card.innerHTML = `
+                <i class="${service.icon} service-icon"></i>
+                <h3>${service.title}</h3>
+                <p class="desc">${service.shortDesc}</p>
+                <div class="price">${service.price}</div>
+                <div class="btn-group">
+                    <button class="btn-service btn-details">Подробнее</button>
+                    <button class="btn-service btn-order">Заказать</button>
+                </div>
+            `;
+            card.querySelector('.btn-details').addEventListener('click', (e) => {
+                e.stopPropagation();
+                serviceModalTitle.textContent = service.title;
+                serviceModalDesc.textContent = service.fullDesc;
+                serviceModalPrice.textContent = service.price;
+                serviceModalOrder.setAttribute('data-service', service.title);
+                serviceModal.classList.add('active');
+            });
+            card.querySelector('.btn-order').addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToContact(service.title);
+            });
+            servicesGrid.appendChild(card);
+        });
+        serviceModalClose.addEventListener('click', () => serviceModal.classList.remove('active'));
+        serviceModal.addEventListener('click', e => { if (e.target === serviceModal) serviceModal.classList.remove('active'); });
+        serviceModalOrder.addEventListener('click', () => {
+            const service = serviceModalOrder.getAttribute('data-service');
+            goToContact(service);
+            serviceModal.classList.remove('active');
+        });
+
+        // Блог
+        const blogData = [
+            { date: '15.06.2025', title: 'Как мы превратили старую квартиру в арт-пространство', excerpt: 'Полная перепланировка, бетонные стены, живые растения.', img: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', fullText: 'Эта квартира 1970-х годов досталась заказчикам от бабушки. Мы снесли почти все стены, оставив только несущие конструкции. Бетонные потолки и колонны стали главным акцентом. Добавили живые растения в кадках — получилась настоящая городская оранжерея.' },
+            { date: '02.06.2025', title: 'Тренды 2026: натуральные материалы и умный свет', excerpt: 'Главные тенденции следующего года по версии международных выставок.', img: 'https://images.unsplash.com/photo-1600566753086-00f18f6b0056?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', fullText: 'Салон в Милане и Heimtextil во Франкфурте задали вектор на 2026 год. В моде натуральный камень, необработанное дерево, лён и шерсть. Освещение становится сценарием: биодинамические лампы меняют цветовую температуру в течение дня.' },
+            { date: '20.05.2025', title: 'Дом у озера: скандинавский минимализм', excerpt: 'Проект, в котором природа стала главным декоратором.', img: 'https://images.unsplash.com/photo-1600585153490-76fb20a32601?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', fullText: 'Заказчики мечтали о доме, который не спорит с пейзажем. Мы использовали панорамные окна от пола до потолка, нейтральную палитру и натуральное дерево. Внутренняя отделка плавно переходит в террасу.' },
+            { date: '05.05.2025', title: 'Кухня-гостиная с акцентом на натуральное дерево', excerpt: 'Объединение пространства и создание уютного семейного очага.', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', fullText: 'В этой квартире мы объединили кухню и гостиную в одно светлое пространство. Центральным элементом стал большой деревянный стол, за которым собирается вся семья.' },
+            { date: '18.04.2025', title: 'Спа-зона в городской квартире', excerpt: 'Превратили обычную ванную в личный курорт с микроцементом и подсветкой.', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', fullText: 'Даже в типовой ванной можно создать атмосферу спа. Мы использовали микроцемент для отделки стен и пола, установили отдельностоящую купель и душевую зону с тропическим душем.' },
+            { date: '01.04.2025', title: 'Детская мечты: функционально и сказочно', excerpt: 'Яркое пространство для двоих детей с игровой зоной и системой хранения.', img: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', fullText: 'Передо мной стояла задача уместить в одной комнате спальные места для мальчика и девочки, игровую зону и места для хранения игрушек. Решением стала двухъярусная кровать с домиком.' }
+        ];
+        const blogGrid = document.getElementById('blog-grid');
+        const blogModal = document.getElementById('blog-modal');
+        const blogModalDate = document.getElementById('blog-modal-date');
+        const blogModalTitle = document.getElementById('blog-modal-title');
+        const blogModalText = document.getElementById('blog-modal-text');
+        const blogModalClose = document.getElementById('blog-modal-close');
+
+        blogData.forEach((article, idx) => {
+            const card = document.createElement('div');
+            card.className = 'case-card';
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', idx * 100);
+            card.innerHTML = `
+                <img src="${article.img}" alt="${article.title}" style="width:100%; height:220px; object-fit:cover;">
+                <div class="case-content">
+                    <div class="case-date">${article.date}</div>
+                    <h3>${article.title}</h3>
+                    <p class="case-excerpt">${article.excerpt}</p>
+                    <button class="btn-read">Читать далее →</button>
+                </div>
+            `;
+            card.querySelector('.btn-read').addEventListener('click', () => {
+                blogModalDate.textContent = article.date;
+                blogModalTitle.textContent = article.title;
+                blogModalText.textContent = article.fullText;
+                blogModal.classList.add('active');
+            });
+            blogGrid.appendChild(card);
+        });
+        blogModalClose.addEventListener('click', () => blogModal.classList.remove('active'));
+        blogModal.addEventListener('click', e => { if (e.target === blogModal) blogModal.classList.remove('active'); });
+
+        // Кнопка «Наверх»
+        const scrollBtn = document.getElementById('scroll-to-top');
+        window.addEventListener('scroll', () => { scrollBtn.classList.toggle('show', window.scrollY > 500); });
+        scrollBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        // Счётчик достижений
+        function animateCounters() {
+            document.querySelectorAll('.counter-number').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const hasPlus = counter.innerText.includes('+');
+                let count = 0;
+                const speed = 200;
+                const updateCount = () => {
+                    const increment = target / speed;
+                    if (count < target) {
+                        count += increment;
+                        counter.innerText = Math.ceil(count) + (hasPlus ? '+' : '');
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        counter.innerText = target + (hasPlus ? '+' : '');
+                    }
+                };
+                updateCount();
+            });
+        }
+        const counterSection = document.querySelector('.counter-section');
+        if (counterSection) {
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            counterObserver.observe(counterSection);
+        }
+
+        // Калькулятор
+        function calculatePrice() {
+            const type = document.getElementById('calc-type').value;
+            const area = +document.getElementById('calc-area').value || 60;
+            const style = document.getElementById('calc-style').value;
+            const tariff = document.querySelector('input[name="calc-tariff"]:checked')?.value || 'economy';
+
+            const basePrice = {
+                flat: { economy: 80, standard: 120, premium: 200 },
+                house: { economy: 100, standard: 150, premium: 250 },
+                office: { economy: 90, standard: 140, premium: 220 }
+            };
+            const styleMultiplier = {
+                classic: 1.1,
+                minimalism: 0.9,
+                loft: 1.0,
+                scandinavian: 1.0,
+                modern: 1.0
+            };
+
+            const pricePerM = basePrice[type]?.[tariff] || 100;
+            const multiplier = styleMultiplier[style] || 1;
+            const total = Math.round(area * pricePerM * multiplier);
+
+            const resultBox = document.getElementById('calc-result');
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `
+                <strong>Ориентировочная стоимость:</strong><br>
+                <span style="font-size: 1.8rem; font-weight: 700; color: var(--accent-color);">от ${total} $</span><br>
+                <small style="opacity: 0.7;">Точная смета рассчитывается после консультации</small><br>
+                <button class="btn btn-outline" style="margin-top: 1rem;" onclick="showPage('contact')">Обсудить проект</button>
+            `;
+        }
+
+        // Тема
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+        }
+
+        // Загрузка файла
+        document.getElementById('file-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Файл слишком большой! Максимум 5 МБ.');
+                    this.value = '';
+                } else {
+                    document.getElementById('file-name').textContent = `Выбран: ${file.name}`;
+                }
+            }
+        });
+
+        // Форма
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !message) { alert('Пожалуйста, заполните все поля.'); return; }
+            if (!email.includes('@') || !email.includes('.')) { alert('Введите корректный email.'); return; }
+            const fileInput = document.getElementById('file-upload');
+            let fileMsg = '';
+            if (fileInput.files.length > 0) fileMsg = `\nПрикреплён файл: ${fileInput.files[0].name}`;
+            alert(`Спасибо, ${name}! Я свяжусь с вами в ближайшее время.${fileMsg}`);
+            this.reset();
+            document.getElementById('file-name').textContent = '';
+        });
+
+        showPage('home');
+    </script>
+</body>
+</html>
